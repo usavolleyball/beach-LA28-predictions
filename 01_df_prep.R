@@ -31,7 +31,7 @@ if (!on_ec2) {
 # rallies_with_off_def_elo.rda is used only for exact pre-match offense/defense
 # Elo. It shares BeachData match_id with performance_data.
 #
-# Path resolution assumes the project was opened via LA28-predictions.Rproj
+# Path resolution assumes the project was opened via beach-LA28-predictions.Rproj
 # (RStudio sets the working directory to the project root on open) and works
 # unchanged on both Mac and Windows -- USERPROFILE is used on Windows since
 # HOME is not reliably set there.

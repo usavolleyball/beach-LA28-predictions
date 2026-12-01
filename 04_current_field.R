@@ -23,7 +23,7 @@ if (!on_ec2) {
 # =============================================================================
 # Local laptop (Mac or Windows): read performance_data.qs from the current
 # user's Desktop folder. Assumes the project was opened via
-# LA28-predictions.Rproj (RStudio sets the working directory to the project
+# beach-LA28-predictions.Rproj (RStudio sets the working directory to the project
 # root on open). EC2: download the current performance_data.qs object from S3.
 # =============================================================================
 

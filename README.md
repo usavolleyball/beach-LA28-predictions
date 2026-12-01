@@ -15,7 +15,7 @@ Future scripts will continue this numbering for pairwise win probabilities and t
 
 ## Running locally
 
-Open `LA28-predictions.Rproj` in RStudio before running any script -- this sets the working directory to the project root, which the relative `data/...` read/write paths throughout the pipeline depend on. This works the same way on both Mac and Windows.
+Open `beach-LA28-predictions.Rproj` in RStudio before running any script -- this sets the working directory to the project root, which the relative `data/...` read/write paths throughout the pipeline depend on. This works the same way on both Mac and Windows.
 
 Each script auto-detects whether it's running on the EC2 production host (`on_ec2`, based on standard EC2 metadata files) or on a local laptop:
 
