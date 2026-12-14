@@ -24,44 +24,23 @@ if (!on_ec2) {
 # performance_data.qs defines the cleaned match universe and supplies outcomes,
 # points, metadata, federation, gender, and daily match Elo.
 #
-# Local laptop (Mac or Windows): read performance_data.qs from the current
-# user's Desktop folder. EC2: download the current performance_data.qs
-# object from S3.
+# performance_data.qs is always downloaded from the usavbeach S3 bucket, on
+# both EC2 and local laptops, so a stale local copy can never be used.
 #
 # rallies_with_off_def_elo.rda is used only for exact pre-match offense/defense
 # Elo. It shares BeachData match_id with performance_data.
 #
-# Path resolution assumes the project was opened via beach-LA28-predictions.Rproj
-# (RStudio sets the working directory to the project root on open) and works
-# unchanged on both Mac and Windows -- USERPROFILE is used on Windows since
-# HOME is not reliably set there.
 # =============================================================================
 
-local_performance_data_path <- file.path(
-  if (.Platform$OS.type == "windows") Sys.getenv("USERPROFILE") else Sys.getenv("HOME"),
-  "Desktop",
-  "performance_data.qs"
-)
-
 if (!exists("performance_data")) {
-  if (on_ec2) {
-    tmp_performance <- tempfile(fileext = ".qs")
-    save_object(
-      object = "performance_data.qs",
-      bucket = "usavbeach",
-      file = tmp_performance
-    )
-    performance_data <- qs_read(tmp_performance)
-    unlink(tmp_performance)
-  } else {
-    if (!file.exists(local_performance_data_path)) {
-      stop(
-        "performance_data.qs not found at: ", local_performance_data_path,
-        ". Place performance_data.qs on your Desktop, or set on_ec2 workflow instead."
-      )
-    }
-    performance_data <- qs_read(local_performance_data_path)
-  }
+  tmp_performance <- tempfile(fileext = ".qs")
+  save_object(
+    object = "performance_data.qs",
+    bucket = "usavbeach",
+    file = tmp_performance
+  )
+  performance_data <- qs_read(tmp_performance)
+  unlink(tmp_performance)
 } else {
   message("performance_data already loaded; skipping reload.")
 }
